@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(pageTitle, headline, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1C2B4D">
+    <title th:text="|${pageTitle} · Watt's the Problem?|">Watt's the Problem?</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+<a class="skip-link" href="#auth-main">Skip to form</a>
+
+<div class="auth-shell">
+    <section class="brand-panel">
+        <header class="brand-header">
+            <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round"/>
+                    <path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v.6h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"
+                          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M12 1v1.2M4.4 4l.9.9M19.6 4l-.9.9M1.8 11H3M21 11h1.2"
+                          stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="brand-wordmark">
+                <span class="brand-name">Watt's the Problem?</span>
+                <span class="brand-subtitle">Barangay Operations</span>
+            </span>
+        </header>
+
+        <div class="brand-copy">
+            <p class="eyebrow">Barangay Streetlight &amp; Electrical Hazard Ticketing System</p>
+            <h1 th:text="${headline}">A brighter, safer barangay starts here.</h1>
+            <p class="brand-subtext">Track streetlight repairs and refer electrical hazards in one place.</p>
+        </div>
+
+        <div th:replace="~{fragments/illustration :: street-scene}"></div>
+    </section>
+
+    <main class="form-panel" id="auth-main" tabindex="-1">
+        <th:block th:replace="${content}"></th:block>
+    </main>
+</div>
+
+<script th:src="@{/js/auth.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1C2B4D">
+    <title th:text="|${pageTitle} · Watt's the Problem?|">Dashboard · Watt's the Problem?</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body class="workspace-body">
+<a class="skip-link" href="#workspace-main">Skip to content</a>
+
+<div class="workspace-shell">
+    <aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Workspace navigation">
+        <a class="sidebar-brand" th:href="@{/dashboard}">
+            <span class="sidebar-brand__logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round"/>
+                    <path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.6v.6h5.6v-.6c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"
+                          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M12 1v1.2M4.4 4l.9.9M19.6 4l-.9.9M1.8 11H3M21 11h1.2"
+                          stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="sidebar-brand__wordmark">
+                <span class="sidebar-brand__name">Watt's the Problem?</span>
+                <span class="sidebar-brand__subtitle">BARANGAY OPERATIONS</span>
+            </span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <p class="sidebar-section-label">WORKSPACE</p>
+        <nav class="sidebar-nav" aria-label="Workspace">
+            <a class="sidebar-link" th:href="@{/dashboard}"
+               th:classappend="${activePage == 'dashboard'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'dashboard'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/tickets}"
+               th:classappend="${activePage == 'tickets'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'tickets'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M12 3v2M5.6 5.6 7 7M3 12h2M5.6 18.4 7 17M12 19v2M18.4 18.4 17 17M19 12h2M18.4 5.6 17 7"
+                          stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="m12 9.2-1.3 3h2.6l-1.3 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Streetlight Tickets</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/hazards}"
+               th:classappend="${activePage == 'hazards'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'hazards'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M10.3 4.7 2.8 17.8A1.5 1.5 0 0 0 4.1 20h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.7a2 2 0 0 0-3.4 0Z"
+                          stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Hazard Reports</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/referrals}"
+               th:classappend="${activePage == 'referrals'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'referrals'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M4 20V7.5L12 4l8 3.5V20M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"
+                          stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>BATELEC Referrals</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/inventory}"
+               th:classappend="${activePage == 'inventory'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'inventory'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21M8 5.2l8.4 4.6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                </svg>
+                <span>Inventory</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/reports}"
+               th:classappend="${activePage == 'reports'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'reports'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M4 19V5M4 19h16M8 15v-4M13 15V7M18 15v-6"
+                          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Reports</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/settings}"
+               th:classappend="${activePage == 'settings'} ? ' sidebar-link--active' : ''"
+               th:attr="aria-current=${activePage == 'settings'} ? 'page' : null">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.3 1.5h-3.2l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.6-2.8 1.1-.9a7.4 7.4 0 0 1 0-1.6l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h3.2l.3 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.6 2.8-1.1.9a7.4 7.4 0 0 1 0 1.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="workspace-backdrop" data-sidebar-close hidden></div>
+
+    <div class="workspace-main">
+        <header class="workspace-topbar">
+            <div class="topbar-leading">
+                <button class="sidebar-toggle" type="button" aria-label="Open navigation menu"
+                        aria-controls="workspace-sidebar" aria-expanded="false" data-sidebar-toggle>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <form class="workspace-search" method="get" th:action="@{/tickets}">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <input id="workspace-search" name="q" type="search" placeholder="Search tickets, locations, or parts..."
+                           aria-label="Search tickets, locations, or parts" th:value="${query}">
+                    <kbd>Ctrl K</kbd>
+                </form>
+            </div>
+            <div class="topbar-actions">
+                <button class="notification-button" type="button" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"
+                              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <details class="user-menu">
+                    <summary class="user-menu__trigger">
+                        <span class="user-avatar" aria-hidden="true"
+                              th:text="${#strings.substring(contactName, 0, 1)}">S</span>
+                        <span class="user-identity">
+                            <span class="user-identity__name" th:text="${contactName}">Barangay Staff</span>
+                            <span class="user-identity__role">Barangay staff</span>
+                        </span>
+                        <svg class="user-menu__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </summary>
+                    <div class="user-menu__dropdown">
+                        <form method="post" th:action="@{/logout}">
+                            <button type="submit">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                    <path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9"
+                                          stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Log out</span>
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <main class="workspace-content" id="workspace-main" tabindex="-1">
+            <div class="workspace-success-banner" role="status" aria-live="polite"
+                 th:if="${successMessage}" data-success-banner>
+                <span class="workspace-success-banner__message" th:text="${successMessage}">Ticket created.</span>
+                <a class="workspace-success-banner__link" th:if="${ticketDetailPage}"
+                   th:href="@{/tickets(q=${returnQuery},status=${returnStatus},priority=${returnPriority},purok=${returnPurok},view=${returnView},month=${returnMonth},page=${returnPage},sort=${returnSort},direction=${returnDirection})}">Back to tickets</a>
+                <a class="workspace-success-banner__link" th:if="${hazardDetailPage}"
+                   th:href="@{/hazards}">Back to hazards</a>
+                <button class="workspace-success-banner__dismiss" type="button" aria-label="Dismiss message"
+                        data-success-dismiss>&times;</button>
+            </div>
+            <div class="workspace-error-banner" role="alert" aria-live="assertive"
+                 th:if="${errorMessage}" data-error-banner>
+                <span class="workspace-error-banner__message" th:text="${errorMessage}">Ticket could not be deleted.</span>
+                <button class="workspace-error-banner__dismiss" type="button" aria-label="Dismiss message"
+                        data-error-dismiss>&times;</button>
+            </div>
+
+            <section class="dashboard-heading ticket-page-heading"
+                     th:if="${activePage == 'settings'}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">ADMINISTRATION</p>
+                    <h1 id="page-heading">Settings</h1>
+                    <p class="dashboard-description">Manage emergency contact numbers shown across the app.</p>
+                </div>
+            </section>
+
+            <section class="settings-card" th:if="${activePage == 'settings'}" aria-labelledby="settings-card-title">
+                <header class="settings-card__header">
+                    <h2 id="settings-card-title">Emergency contacts</h2>
+                </header>
+                <form class="settings-form" method="post" th:action="@{/settings}" th:object="${settingsForm}">
+                    <div class="settings-form__field">
+                        <label for="hotline-label">Hotline label</label>
+                        <input id="hotline-label" class="text-input" type="text" th:field="*{hotlineLabel}"
+                               maxlength="80" autocomplete="off"
+                               th:attr="aria-describedby=${#fields.hasErrors('hotlineLabel')} ? 'hotline-label-error' : null"
+                               th:errorclass="is-invalid">
+                        <p id="hotline-label-error" class="field-error" th:if="${#fields.hasErrors('hotlineLabel')}"
+                           th:errors="*{hotlineLabel}">Enter a hotline label.</p>
+                    </div>
+                    <div class="settings-form__field">
+                        <label for="hotline-number">Hotline number</label>
+                        <div class="settings-form__number-row">
+                            <input id="hotline-number" class="text-input" type="tel" th:field="*{hotlineNumber}"
+                                   maxlength="20" autocomplete="tel"
+                                   th:attr="aria-describedby=${#fields.hasErrors('hotlineNumber')} ? 'hotline-number-error' : null"
+                                   th:errorclass="is-invalid">
+                            <button class="settings-clear" type="submit" form="clear-hotline-number">Clear</button>
+                        </div>
+                        <p id="hotline-number-error" class="field-error" th:if="${#fields.hasErrors('hotlineNumber')}"
+                           th:errors="*{hotlineNumber}">Enter a valid phone number.</p>
+                    </div>
+                    <div class="settings-form__field">
+                        <label for="batelec-number">BATELEC hotline</label>
+                        <div class="settings-form__number-row">
+                            <input id="batelec-number" class="text-input" type="tel" th:field="*{batelecNumber}"
+                                   maxlength="20" autocomplete="tel"
+                                   th:attr="aria-describedby=${#fields.hasErrors('batelecNumber')} ? 'batelec-number-error' : null"
+                                   th:errorclass="is-invalid">
+                            <button class="settings-clear" type="submit" form="clear-batelec-number">Clear</button>
+                        </div>
+                        <p id="batelec-number-error" class="field-error" th:if="${#fields.hasErrors('batelecNumber')}"
+                           th:errors="*{batelecNumber}">Enter a valid phone number.</p>
+                    </div>
+                    <button class="new-ticket-button" type="submit">Save changes</button>
+                </form>
+                <form id="clear-hotline-number" method="post" th:action="@{/settings/clear}">
+                    <input type="hidden" name="settingKey" value="hotline_number">
+                </form>
+                <form id="clear-batelec-number" method="post" th:action="@{/settings/clear}">
+                    <input type="hidden" name="settingKey" value="batelec_number">
+                </form>
+            </section>
+
+            <section class="dashboard-heading" th:if="${activePage == 'dashboard'}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">OPERATIONS OVERVIEW</p>
+                    <h1 id="page-heading">Dashboard</h1>
+                    <p class="dashboard-description">See what needs attention across streetlight repairs, hazards, and stock.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <details class="month-picker">
+                        <summary class="month-button">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                            <span th:text="${selectedMonthLabel}">December 2026</span>
+                            <svg class="month-button__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </summary>
+                        <form class="month-picker__panel" method="get" th:action="@{/dashboard}">
+                            <label for="dashboard-month">Choose a month</label>
+                            <input id="dashboard-month" name="month" type="month" th:value="${selectedMonthValue}">
+                            <button type="submit">Apply month</button>
+                        </form>
+                    </details>
+                </div>
+            </section>
+
+            <section class="dashboard-heading ticket-page-heading"
+                     th:if="${activePage == 'tickets' and !ticketDetailPage}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">STREETLIGHT MAINTENANCE</p>
+                    <h1 id="page-heading">Streetlight Tickets</h1>
+                    <p class="dashboard-description">Log streetlight issues, assign repairs, and track each ticket.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="new-ticket-button" type="button" data-ticket-dialog-open>
+                        <span aria-hidden="true">+</span>
+                        <span>New Ticket</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="dashboard-heading ticket-detail-heading"
+                     th:if="${ticketDetailPage}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow"><a class="ticket-breadcrumb-link"
+                           th:href="@{/tickets(q=${returnQuery},status=${returnStatus},priority=${returnPriority},purok=${returnPurok},view=${returnView},month=${returnMonth},page=${returnPage},sort=${returnSort},direction=${returnDirection})}">STREETLIGHT TICKETS</a>
+                        / TICKET DETAIL</p>
+                    <h1 id="page-heading" th:text="${ticket.ticketNo}">SL-2026-0001</h1>
+                    <p class="dashboard-description" th:text="${ticket.title}">Streetlight out near the barangay hall</p>
+                </div>
+                <div class="dashboard-actions ticket-detail-actions">
+                    <a class="ticket-outline-button ticket-back-link"
+                       th:href="@{/tickets(q=${returnQuery},status=${returnStatus},priority=${returnPriority},purok=${returnPurok},view=${returnView},month=${returnMonth},page=${returnPage},sort=${returnSort},direction=${returnDirection})}">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Back to tickets</span>
+                    </a>
+                    <button class="ticket-outline-button" type="button" data-ticket-edit-open>Edit ticket</button>
+                    <button class="ticket-outline-button" type="button" data-electrician-open>Add electrician</button>
+                    <button class="ticket-outline-button ticket-outline-button--danger" type="button"
+                            data-ticket-delete-open>Delete ticket</button>
+                    <button class="new-ticket-button" type="button" data-ticket-status-open>Update status</button>
+                </div>
+            </section>
+
+            <dialog class="ticket-dialog" id="new-ticket-dialog"
+                    th:if="${activePage == 'tickets' and !ticketDetailPage}"
+                    th:attr="data-open=${ticketModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="${activePage == 'tickets'} ? @{/tickets/create} : @{/dashboard/tickets}"
+                      th:object="${ticketForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">WORKSPACE</p>
+                            <h2>New ticket</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close new ticket form"
+                                data-ticket-dialog-close>&times;</button>
+                    </header>
+                    <input type="hidden" name="month" th:value="${selectedMonthValue}">
+                    <th:block th:if="${activePage == 'tickets' and !ticketDetailPage}">
+                        <input type="hidden" name="returnQ" th:value="${query}">
+                        <input type="hidden" name="returnStatus" th:value="${statusFilter}">
+                        <input type="hidden" name="returnPriority" th:value="${priorityFilter}">
+                        <input type="hidden" name="returnPurok" th:value="${purokFilter}">
+                    </th:block>
+                    <div class="ticket-dialog__field">
+                        <label id="ticket-type-label" for="ticket-type">Ticket type</label>
+                        <select id="ticket-type" class="text-input" th:field="*{type}" data-custom-dropdown
+                                th:attr="aria-describedby=${#fields.hasErrors('type')} ? 'ticket-type-error' : null,aria-invalid=${#fields.hasErrors('type')}">
+                            <option value="" data-placeholder="true" th:selected="${ticketForm.type == null}">Choose a type</option>
+                            <option th:each="type : ${ticketTypes}" th:value="${type}"
+                                    th:text="${type.name() == 'STREETLIGHT' ? 'Streetlight' : 'Hazard'}">Streetlight</option>
+                        </select>
+                        <p id="ticket-type-error" class="field-error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}">Choose a ticket type.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-title">Title</label>
+                        <input id="ticket-title" class="text-input" type="text" th:field="*{title}" maxlength="160"
+                               placeholder="e.g. Streetlight out near the barangay hall">
+                        <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Enter a ticket title.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-purok">Purok / location</label>
+                        <input id="ticket-purok" class="text-input" type="text" th:field="*{purok}" maxlength="120"
+                               placeholder="e.g. Purok 3, Mabini Street">
+                        <p class="field-error" th:if="${#fields.hasErrors('purok')}" th:errors="*{purok}">Enter a purok or location.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-exact-location">Exact location</label>
+                        <input id="ticket-exact-location" class="text-input" type="text" th:field="*{exactLocation}"
+                               maxlength="200" placeholder="Street, landmark, or nearby address">
+                        <p class="field-error" th:if="${#fields.hasErrors('exactLocation')}" th:errors="*{exactLocation}">Exact location must be 200 characters or fewer.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-priority">Priority</label>
+                        <select id="ticket-priority" class="text-input ticket-priority-select" th:field="*{priority}" data-custom-dropdown>
+                            <option th:each="priority : ${ticketPriorities}" th:value="${priority}"
+                                    th:text="${priority.label}">Normal</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}">Choose a priority.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-description">Description</label>
+                        <textarea id="ticket-description" class="text-input ticket-dialog__textarea"
+                                  th:field="*{description}" maxlength="2000" rows="4"
+                                  placeholder="Add details that will help the team respond."></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Describe the issue.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-ticket-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save ticket</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <section class="ticket-list-section" th:if="${activePage == 'tickets' and !ticketDetailPage}"
+                     aria-labelledby="repair-tickets-heading">
+                <article class="ticket-table-card">
+                    <header class="ticket-table-card__header">
+                        <div>
+                            <h2 id="repair-tickets-heading">Repair tickets</h2>
+                            <p><span th:text="${selectedMonthLabel}">December 2026</span> · Barangay repair queue</p>
+                        </div>
+                    </header>
+                    <nav class="ticket-view-switch" aria-label="Ticket view">
+                        <a class="ticket-view-switch__link" th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},month=${monthFilter},view='active',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'active'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'active'} ? 'page' : null">Active</a>
+                        <a class="ticket-view-switch__link" th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},month=${monthFilter},view='resolved',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'resolved'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'resolved'} ? 'page' : null">Resolved</a>
+                        <a class="ticket-view-switch__link" th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},month=${monthFilter},view='all',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'all'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'all'} ? 'page' : null">All</a>
+                    </nav>
+                    <form class="ticket-filters" method="get" th:action="@{/tickets}">
+                        <input type="hidden" name="view" th:value="${activeView}">
+                        <input type="hidden" name="sort" th:value="${ticketSort}">
+                        <input type="hidden" name="direction" th:value="${ticketDirection}">
+                        <label class="ticket-filter-search">
+                            <span class="visually-hidden">Search by ticket ID, location, or issue</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                            <input name="q" type="search" placeholder="Search by ticket ID, location, or issue"
+                                   th:value="${query}">
+                        </label>
+                        <label class="visually-hidden" for="ticket-filter-month">Filter by month</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="ticket-filter-month" class="ticket-filter-select" name="month"
+                                    data-custom-dropdown>
+                                <option value="all" data-placeholder="true"
+                                        th:selected="${monthFilter == 'all'}">All months</option>
+                                <option th:each="monthOption : ${monthOptions}" th:value="${monthOption.value}"
+                                        th:selected="${monthFilter == monthOption.value}"
+                                        th:text="${monthOption.label}">December 2026</option>
+                            </select>
+                        </div>
+                        <label class="visually-hidden" id="ticket-filter-status-label" for="ticket-filter-status">Filter by status</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <button id="ticket-filter-status-trigger" class="custom-dropdown__trigger"
+                                    type="button" aria-haspopup="listbox" aria-expanded="false"
+                                    aria-controls="ticket-filter-status-options"
+                                    aria-labelledby="ticket-filter-status-label ticket-filter-status-value"
+                                    data-custom-dropdown-trigger
+                                    th:classappend="${statusFilter == '' ? ' custom-dropdown__trigger--placeholder' : ''}">
+                                <span id="ticket-filter-status-value" class="custom-dropdown__value" th:text="${statusFilterLabel}">All statuses</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                    <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        <select id="ticket-filter-status" class="ticket-filter-select custom-dropdown__native"
+                                name="status" data-custom-dropdown tabindex="-1" aria-hidden="true">
+                            <option value="" data-placeholder="true" th:selected="${statusFilter == ''}">All statuses</option>
+                            <option th:each="status : ${ticketStatuses}" th:value="${status}"
+                                    th:selected="${statusFilter == status.name()}" th:text="${status.label}">Reported</option>
+                        </select>
+                        </div>
+                        <label class="visually-hidden" id="ticket-filter-priority-label" for="ticket-filter-priority">Filter by priority</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <button id="ticket-filter-priority-trigger" class="custom-dropdown__trigger"
+                                    type="button" aria-haspopup="listbox" aria-expanded="false"
+                                    aria-controls="ticket-filter-priority-options"
+                                    aria-labelledby="ticket-filter-priority-label ticket-filter-priority-value"
+                                    data-custom-dropdown-trigger
+                                    th:classappend="${priorityFilter == '' ? ' custom-dropdown__trigger--placeholder' : ''}">
+                                <span id="ticket-filter-priority-value" class="custom-dropdown__value" th:text="${priorityFilterLabel}">All priorities</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                    <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        <select id="ticket-filter-priority" class="ticket-filter-select custom-dropdown__native"
+                                name="priority" data-custom-dropdown tabindex="-1" aria-hidden="true">
+                            <option value="" data-placeholder="true" th:selected="${priorityFilter == ''}">All priorities</option>
+                            <option th:each="priority : ${ticketPriorities}" th:value="${priority}"
+                                    th:selected="${priorityFilter == priority.name()}" th:text="${priority.label}">Normal</option>
+                        </select>
+                        </div>
+                        <label class="visually-hidden" id="ticket-filter-purok-label" for="ticket-filter-purok">Filter by purok</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <button id="ticket-filter-purok-trigger" class="custom-dropdown__trigger"
+                                    type="button" aria-haspopup="listbox" aria-expanded="false"
+                                    aria-controls="ticket-filter-purok-options"
+                                    aria-labelledby="ticket-filter-purok-label ticket-filter-purok-value"
+                                    data-custom-dropdown-trigger
+                                    th:classappend="${purokFilter == '' ? ' custom-dropdown__trigger--placeholder' : ''}">
+                                <span id="ticket-filter-purok-value" class="custom-dropdown__value" th:text="${purokFilterLabel}">All puroks</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                    <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        <select id="ticket-filter-purok" class="ticket-filter-select custom-dropdown__native"
+                                name="purok" data-custom-dropdown tabindex="-1" aria-hidden="true">
+                            <option value="" data-placeholder="true" th:selected="${purokFilter == ''}">All puroks</option>
+                            <option th:each="purok : ${puroks}" th:value="${purok}"
+                                    th:selected="${purokFilter == purok}" th:text="${purok}">Purok 1</option>
+                        </select>
+                        </div>
+                        <button class="ticket-filter-submit" type="submit">Apply filters</button>
+                    </form>
+                    <div class="ticket-table-scroll" th:if="${!#lists.isEmpty(tickets)}">
+                        <table class="ticket-table">
+                            <thead>
+                            <tr>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'id' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='id',direction=${ticketSort == 'id' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Ticket ID<span aria-hidden="true" th:if="${ticketSort == 'id'}"
+                                                       th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Issue</th>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'priority' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='priority',direction=${ticketSort == 'priority' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Priority<span aria-hidden="true" th:if="${ticketSort == 'priority'}"
+                                                     th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'status' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='status',direction=${ticketSort == 'status' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Status<span aria-hidden="true" th:if="${ticketSort == 'status'}"
+                                                   th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col">Electrician</th>
+                                <th scope="col"><span class="visually-hidden">Open ticket</span></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="ticket : ${tickets}">
+                                <td><a class="ticket-id-link" th:href="@{/tickets/{id}(id=${ticket.id},q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber},sort=${ticketSort},direction=${ticketDirection})}"
+                                       th:text="${ticket.ticketNo}">SL-2026-0001</a>
+                                    <span class="ticket-pill ticket-pill--archived"
+                                          th:if="${archivedTicketIds.contains(ticket.id)}">Archived</span></td>
+                                <td th:text="${ticket.purok}">Purok 3</td>
+                                <td class="ticket-table__issue" th:text="${ticket.title}">Streetlight not working</td>
+                                <td><span class="ticket-pill"
+                                          th:classappend="${' ticket-pill--priority-' + #strings.toLowerCase(ticket.priority.name())}"
+                                          th:text="${ticket.priority.label}">Normal</span></td>
+                                <td><span class="ticket-pill"
+                                          th:classappend="${' ticket-pill--status-' + #strings.toLowerCase(ticket.status.name())}"
+                                          th:text="${ticket.status.label}">Reported</span></td>
+                                <td th:text="${ticket.assignedElectrician == null or ticket.assignedElectrician.isBlank() ? 'Unassigned' : ticket.assignedElectrician}">Unassigned</td>
+                                <td>
+                                    <a class="ticket-row-open" th:href="@{/tickets/{id}(id=${ticket.id},q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber},sort=${ticketSort},direction=${ticketDirection})}"
+                                       th:aria-label="|Open ticket ${ticket.ticketNo}|">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                            <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="ticket-list-empty" th:if="${#lists.isEmpty(tickets)}" role="status">
+                        No tickets found <a class="ticket-clear-filters" th:href="@{/tickets}">Clear filters</a>
+                    </p>
+                    <footer class="ticket-pagination">
+                        <p th:text="|Showing ${showingFrom}-${showingTo} of ${ticketTotal} tickets|">Showing 1-10 of 10 tickets</p>
+                        <nav class="ticket-pagination__controls" aria-label="Ticket pagination">
+                            <a class="inventory-page-link" th:if="${pageNumber > 1}"
+                               th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber - 1},sort=${ticketSort},direction=${ticketDirection})}">Previous</a>
+                            <span class="inventory-page-link inventory-page-link--disabled"
+                                  th:unless="${pageNumber > 1}" aria-disabled="true">Previous</span>
+                            <span class="ticket-pagination__ellipsis" th:if="${showLeadingEllipsis}" aria-hidden="true">…</span>
+                            <th:block th:each="pageOption : ${pageNumbers}">
+                                <span class="ticket-pagination__number ticket-pagination__number--active"
+                                      th:if="${pageOption == pageNumber}" aria-current="page"
+                                      th:text="${pageOption}">1</span>
+                                <a class="ticket-pagination__number" th:unless="${pageOption == pageNumber}"
+                                   th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageOption},sort=${ticketSort},direction=${ticketDirection})}"
+                                   th:text="${pageOption}">2</a>
+                            </th:block>
+                            <span class="ticket-pagination__ellipsis" th:if="${showTrailingEllipsis}" aria-hidden="true">…</span>
+                            <a class="inventory-page-link" th:if="${pageNumber < totalPages}"
+                               th:href="@{/tickets(q=${query},status=${statusFilter},priority=${priorityFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber + 1},sort=${ticketSort},direction=${ticketDirection})}">Next</a>
+                            <span class="inventory-page-link inventory-page-link--disabled"
+                                  th:unless="${pageNumber < totalPages}" aria-disabled="true">Next</span>
+                        </nav>
+                    </footer>
+                </article>
+            </section>
+
+            <section class="ticket-detail-section" th:if="${ticketDetailPage}" aria-labelledby="ticket-summary-heading">
+                <article class="ticket-summary-card">
+                    <header class="ticket-summary-card__header">
+                        <div>
+                            <h2 id="ticket-summary-heading">Ticket summary</h2>
+                            <p th:text="${ticket.ticketNo}">SL-2026-0001</p>
+                        </div>
+                        <div class="ticket-summary-card__pills">
+                            <span class="ticket-pill"
+                                  th:classappend="${' ticket-pill--priority-' + #strings.toLowerCase(ticket.priority.name())}"
+                                  th:text="${ticket.priority.label}">Normal</span>
+                            <span class="ticket-pill"
+                                  th:classappend="${' ticket-pill--status-' + #strings.toLowerCase(ticket.status.name())}"
+                                  th:text="${ticket.status.label}">Reported</span>
+                        </div>
+                    </header>
+                    <dl class="ticket-detail-fields">
+                        <div>
+                            <dt>Location</dt>
+                            <dd><span th:text="${ticket.exactLocation}">Mabini Street near the school</span>
+                                <small th:text="${ticket.purok}">Purok 3</small></dd>
+                        </div>
+                        <div>
+                            <dt>Reported by</dt>
+                            <dd th:text="${ticket.reportedBy}">Maya Santos</dd>
+                        </div>
+                        <div>
+                            <dt>Assigned electrician</dt>
+                            <dd th:text="${ticket.assignedElectrician == null or ticket.assignedElectrician.isBlank() ? 'Unassigned' : ticket.assignedElectrician}">Unassigned</dd>
+                        </div>
+                        <div>
+                            <dt>Date reported</dt>
+                            <dd th:text="${reportedDate}">December 11, 2026</dd>
+                        </div>
+                    </dl>
+                    <section class="ticket-description-block" aria-labelledby="ticket-description-heading">
+                        <h3 id="ticket-description-heading">Description</h3>
+                        <p th:text="${ticket.description}">Lamp is not working.</p>
+                    </section>
+                </article>
+            </section>
+
+            <dialog class="ticket-dialog ticket-action-dialog" id="ticket-status-dialog" th:if="${ticketDetailPage}"
+                    th:attr="data-open=${statusModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/tickets/{id}/status(id=${ticket.id})}" th:object="${statusForm}">
+                    <input type="hidden" name="returnQ" th:value="${returnQuery}">
+                    <input type="hidden" name="returnStatus" th:value="${returnStatus}">
+                    <input type="hidden" name="returnPriority" th:value="${returnPriority}">
+                    <input type="hidden" name="returnPurok" th:value="${returnPurok}">
+                    <input type="hidden" name="returnView" th:value="${returnView}">
+                    <input type="hidden" name="returnMonth" th:value="${returnMonth}">
+                    <input type="hidden" name="returnPage" th:value="${returnPage}">
+                    <input type="hidden" name="returnSort" th:value="${returnSort}">
+                    <input type="hidden" name="returnDirection" th:value="${returnDirection}">
+                    <header class="ticket-dialog__header">
+                        <div><p class="dashboard-eyebrow">TICKET WORKFLOW</p><h2>Update status</h2></div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close status form" data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="ticket-status">Status</label>
+                        <select id="ticket-status" class="text-input ticket-priority-select" th:field="*{status}" data-custom-dropdown>
+                            <option th:each="status : ${ticketStatusOptions}" th:value="${status}"
+                                    th:text="${status.label}">Reported</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}">Choose a status.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save status</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog ticket-action-dialog" id="ticket-edit-dialog" th:if="${ticketDetailPage}"
+                    th:attr="data-open=${editModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/tickets/{id}/edit(id=${ticket.id})}" th:object="${editForm}">
+                    <input type="hidden" name="returnQ" th:value="${returnQuery}">
+                    <input type="hidden" name="returnStatus" th:value="${returnStatus}">
+                    <input type="hidden" name="returnPriority" th:value="${returnPriority}">
+                    <input type="hidden" name="returnPurok" th:value="${returnPurok}">
+                    <input type="hidden" name="returnView" th:value="${returnView}">
+                    <input type="hidden" name="returnMonth" th:value="${returnMonth}">
+                    <input type="hidden" name="returnPage" th:value="${returnPage}">
+                    <input type="hidden" name="returnSort" th:value="${returnSort}">
+                    <input type="hidden" name="returnDirection" th:value="${returnDirection}">
+                    <header class="ticket-dialog__header">
+                        <div><p class="dashboard-eyebrow">STREETLIGHT MAINTENANCE</p><h2>Edit ticket</h2></div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close edit form" data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-title">Title</label>
+                        <input id="edit-ticket-title" class="text-input" type="text" th:field="*{title}" maxlength="160">
+                        <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Enter a title.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-purok">Purok / location</label>
+                        <input id="edit-ticket-purok" class="text-input" type="text" th:field="*{purok}" maxlength="120">
+                        <p class="field-error" th:if="${#fields.hasErrors('purok')}" th:errors="*{purok}">Enter a purok.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-exact-location">Exact location</label>
+                        <input id="edit-ticket-exact-location" class="text-input" type="text" th:field="*{exactLocation}" maxlength="200">
+                        <p class="field-error" th:if="${#fields.hasErrors('exactLocation')}" th:errors="*{exactLocation}">Exact location is too long.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-description">Description</label>
+                        <textarea id="edit-ticket-description" class="text-input ticket-dialog__textarea"
+                                  th:field="*{description}" maxlength="2000" rows="4"></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Describe the issue.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-priority">Priority</label>
+                        <select id="edit-ticket-priority" class="text-input ticket-priority-select" th:field="*{priority}" data-custom-dropdown>
+                            <option th:each="priority : ${ticketPriorities}" th:value="${priority}"
+                                    th:text="${priority.label}">Normal</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}">Choose a priority.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-ticket-electrician">Assigned electrician</label>
+                        <select id="edit-ticket-electrician" class="text-input ticket-priority-select" th:field="*{assignedElectrician}" data-custom-dropdown>
+                            <option value="">Unassigned</option>
+                            <option th:each="electrician : ${electricians}" th:value="${electrician.name}"
+                                    th:text="${electrician.name}">Ramon Cruz</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('assignedElectrician')}" th:errors="*{assignedElectrician}">Choose an electrician from your list.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save changes</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog ticket-action-dialog" id="ticket-delete-dialog" th:if="${ticketDetailPage}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/tickets/{id}/delete(id=${ticket.id})}">
+                    <input type="hidden" name="returnQ" th:value="${returnQuery}">
+                    <input type="hidden" name="returnStatus" th:value="${returnStatus}">
+                    <input type="hidden" name="returnPriority" th:value="${returnPriority}">
+                    <input type="hidden" name="returnPurok" th:value="${returnPurok}">
+                    <input type="hidden" name="returnView" th:value="${returnView}">
+                    <input type="hidden" name="returnMonth" th:value="${returnMonth}">
+                    <input type="hidden" name="returnPage" th:value="${returnPage}">
+                    <input type="hidden" name="returnSort" th:value="${returnSort}">
+                    <input type="hidden" name="returnDirection" th:value="${returnDirection}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">CONFIRM DELETE</p>
+                            <h2>Delete ticket <span th:text="${ticket.ticketNo}">SL-2026-0001</span>?</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close delete confirmation"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <p class="ticket-dialog__hint">This cannot be undone.</p>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit ticket-dialog__submit--danger" type="submit">Delete</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog ticket-action-dialog" id="add-electrician-dialog" th:if="${ticketDetailPage}"
+                    th:attr="data-open=${electricianModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/tickets/{id}/electricians(id=${ticket.id})}" th:object="${electricianForm}">
+                    <input type="hidden" name="returnQ" th:value="${returnQuery}">
+                    <input type="hidden" name="returnStatus" th:value="${returnStatus}">
+                    <input type="hidden" name="returnPriority" th:value="${returnPriority}">
+                    <input type="hidden" name="returnPurok" th:value="${returnPurok}">
+                    <input type="hidden" name="returnView" th:value="${returnView}">
+                    <input type="hidden" name="returnMonth" th:value="${returnMonth}">
+                    <input type="hidden" name="returnPage" th:value="${returnPage}">
+                    <input type="hidden" name="returnSort" th:value="${returnSort}">
+                    <input type="hidden" name="returnDirection" th:value="${returnDirection}">
+                    <header class="ticket-dialog__header">
+                        <div><p class="dashboard-eyebrow">STREETLIGHT MAINTENANCE</p><h2>Add electrician</h2></div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close add electrician form" data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="electrician-name">Name</label>
+                        <input id="electrician-name" class="text-input" type="text" th:field="*{name}"
+                               maxlength="120" autocomplete="name">
+                        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Enter the electrician's name.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="electrician-contact-number">Contact number</label>
+                        <input id="electrician-contact-number" class="text-input" type="tel"
+                               th:field="*{contactNumber}" maxlength="40" autocomplete="tel">
+                        <p class="field-error" th:if="${#fields.hasErrors('contactNumber')}" th:errors="*{contactNumber}">Enter a contact number.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save electrician</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <section class="dashboard-data" th:if="${activePage == 'dashboard'}" aria-label="Dashboard summary and attention">
+                <div class="summary-grid" aria-label="Ticket summary">
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--open" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="M12 3v2M5.6 5.6 7 7M3 12h2M5.6 18.4 7 17M12 19v2M18.4 18.4 17 17M19 12h2M18.4 5.6 17 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Open</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${#numbers.formatInteger(dashboardData.openCount, 2)}">12</p>
+                        <p class="summary-card__caption">Awaiting action</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--referred" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="M4 20V7.5L12 4l8 3.5V20M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Referred</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${#numbers.formatInteger(dashboardData.referredCount, 2)}">08</p>
+                        <p class="summary-card__caption">With BATELEC</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--progress" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="M12 3v2M5.6 5.6 7 7M3 12h2M5.6 18.4 7 17M12 19v2M18.4 18.4 17 17M19 12h2M18.4 5.6 17 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/>
+                                    <path d="m12 9.2-1.3 3h2.6l-1.3 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">In Progress</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${#numbers.formatInteger(dashboardData.inProgressCount, 2)}">06</p>
+                        <p class="summary-card__caption">Repairs underway</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--resolved" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="m5 12.5 4.3 4.3L19.5 6.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Resolved</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${#numbers.formatInteger(dashboardData.resolvedCount, 2)}">09</p>
+                        <p class="summary-card__caption">Closed this month</p>
+                    </article>
+                </div>
+
+                <div class="dashboard-card-grid" aria-label="Priority review, inventory, and ticket status">
+                    <section class="attention-card urgent-card" aria-labelledby="urgent-heading">
+                        <header class="attention-card__header">
+                            <div>
+                                <h2 id="urgent-heading">Urgent Attention</h2>
+                                <p>Items that need a priority review</p>
+                            </div>
+                            <a class="attention-card__button" th:href="@{/hazards}">
+                                <span>View hazards</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </header>
+                        <ul class="attention-list" th:if="${!#lists.isEmpty(urgentTickets)}">
+                            <li class="urgent-item" th:each="ticket : ${urgentTickets}">
+                                <span class="urgent-item__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                        <path d="M10.3 4.7 2.8 17.8A1.5 1.5 0 0 0 4.1 20h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.7a2 2 0 0 0-3.4 0Z"
+                                              stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                        <path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="1.8"
+                                              stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <div class="urgent-item__copy">
+                                    <h3 th:text="${ticket.title}">Exposed electrical wire</h3>
+                                    <p th:text="|${ticket.ticketNo} · ${ticket.purok}|">HZ-2026-0019 · Purok 1 Sampaguita</p>
+                                </div>
+                                <span class="urgent-pill"><i aria-hidden="true"></i>Urgent</span>
+                            </li>
+                        </ul>
+                        <p class="attention-empty" th:if="${#lists.isEmpty(urgentTickets)}" role="status">No urgent items</p>
+                    </section>
+
+                    <section class="attention-card stock-card" aria-labelledby="stock-heading">
+                        <header class="attention-card__header">
+                            <div>
+                                <h2 id="stock-heading">Low Stock</h2>
+                                <p>Parts at or below reorder level</p>
+                            </div>
+                        </header>
+                        <ul class="stock-list" th:if="${!#lists.isEmpty(lowStockItems)}">
+                            <li class="stock-item" th:each="item : ${lowStockItems}">
+                                <div class="stock-item__header">
+                                    <h3 th:text="${item.name}">LED Bulb 50W</h3>
+                                    <span class="stock-pill"
+                                          th:classappend="${item.quantity == 0} ? ' stock-pill--out' : ' stock-pill--low'"
+                                          th:text="${item.quantity == 0} ? 'Out' : 'Low'">Low</span>
+                                </div>
+                                <div class="stock-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                     th:attr="aria-label=|${item.name} stock level|,aria-valuenow=${item.progressPercent}"
+                                     th:classappend="${item.quantity == 0} ? ' stock-progress--out' : ''">
+                                    <span th:style="|width: ${item.progressPercent}%|"></span>
+                                </div>
+                                <p class="stock-item__remaining"><strong th:text="${item.quantity}">12</strong> pcs remaining</p>
+                            </li>
+                        </ul>
+                        <p class="attention-empty" th:if="${#lists.isEmpty(lowStockItems)}" role="status">
+                            All stock levels are healthy
+                        </p>
+                        <a class="attention-card__button stock-card__button" th:href="@{/inventory}">
+                            <span>View inventory</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </section>
+                    <section class="chart-card status-card" aria-labelledby="status-heading">
+                        <header class="chart-card__header">
+                            <div>
+                                <h2 id="status-heading">Status breakdown</h2>
+                                <p>All tracked tickets · <span th:text="${selectedMonthLabel}">December 2026</span></p>
+                            </div>
+                        </header>
+                        <div class="status-card__content" th:if="${dashboardData.totalTickets > 0}">
+                            <div class="status-donut" th:attr="data-status-counts=${dashboardData.statusCountsCsv}">
+                                <svg viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+                                    <circle class="status-donut__track" cx="110" cy="110" r="78"></circle>
+                                    <g data-donut-segments transform="rotate(-90 110 110)"></g>
+                                </svg>
+                                <div class="status-donut__total">
+                                    <strong th:text="${dashboardData.totalTickets}">35</strong>
+                                    <span>Total tickets</span>
+                                </div>
+                            </div>
+                            <ul class="status-legend" aria-label="Ticket counts by status">
+                                <li th:each="status : ${dashboardData.statusBreakdown}">
+                                    <span class="status-legend__swatch"
+                                          th:classappend="${'status-legend__swatch--' + status.key}" aria-hidden="true"></span>
+                                    <span class="status-legend__label" th:text="${status.label}">Open</span>
+                                    <strong th:text="${status.count}">12</strong>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="chart-empty-state" th:unless="${dashboardData.totalTickets > 0}" role="status">
+                            No tickets to break down for <span th:text="${selectedMonthLabel}">December 2026</span> yet. Status totals will appear here when tickets are added.
+                        </p>
+                    </section>
+                </div>
+            </section>
+
+            <section class="dashboard-heading inventory-heading" th:if="${activePage == 'inventory'}"
+                     aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">SPARE PARTS &amp; SUPPLIES</p>
+                    <h1 id="page-heading">Inventory</h1>
+                    <p class="dashboard-description">Monitor stock and record parts received or issued for repairs.</p>
+                </div>
+                <div class="dashboard-actions inventory-heading__actions">
+                    <button class="ticket-outline-button" type="button" data-stock-out-open>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                        <span>Stock Out</span>
+                    </button>
+                    <button class="new-ticket-button" type="button" data-stock-in-open>
+                        <span aria-hidden="true">+</span>
+                        <span>Stock In</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="inventory-summary" th:if="${activePage == 'inventory'}" aria-label="Inventory summary">
+                <article class="summary-card">
+                    <div class="summary-card__heading">
+                        <span class="summary-card__icon summary-card__icon--referred" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                <path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.7"
+                                      stroke-linejoin="round"/>
+                                <path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21M8 5.2l8.4 4.6" stroke="currentColor"
+                                      stroke-width="1.7" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="summary-card__label">Tracked parts</span>
+                    </div>
+                    <p class="summary-card__value" th:text="${trackedParts}">6</p>
+                    <p class="summary-card__caption">Active inventory items</p>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card__heading">
+                        <span class="summary-card__icon summary-card__icon--open" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                <path d="M10.3 4.7 2.8 17.8A1.5 1.5 0 0 0 4.1 20h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.7a2 2 0 0 0-3.4 0Z"
+                                      stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                                <path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="1.8"
+                                      stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="summary-card__label">Low stock</span>
+                    </div>
+                    <p class="summary-card__value" th:text="${lowStockCount}">4</p>
+                    <p class="summary-card__caption">At or below reorder point</p>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card__heading">
+                        <span class="summary-card__icon summary-card__icon--danger" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span class="summary-card__label">Out of stock</span>
+                    </div>
+                    <p class="summary-card__value" th:text="${outOfStockCount}">1</p>
+                    <p class="summary-card__caption">Needs replenishment</p>
+                </article>
+            </section>
+
+            <section class="ticket-list-section inventory-list-section" th:if="${activePage == 'inventory'}"
+                     aria-labelledby="spare-parts-heading">
+                <article class="ticket-table-card">
+                    <header class="ticket-table-card__header">
+                        <div>
+                            <h2 id="spare-parts-heading">Spare parts</h2>
+                            <p>Stock levels reflect parts received and issued.</p>
+                        </div>
+                        <button class="new-ticket-button inventory-add-button" type="button" data-add-part-open>
+                            <span aria-hidden="true">+</span>
+                            <span>Add part</span>
+                        </button>
+                    </header>
+
+                    <form class="ticket-filters inventory-filters" method="get" th:action="@{/inventory}"
+                          data-inventory-filter>
+                        <label class="ticket-filter-search">
+                            <span class="visually-hidden">Search by part name or SKU</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                            <input name="q" type="search" placeholder="Search by part name or SKU" th:value="${query}">
+                        </label>
+                        <label class="visually-hidden" id="inventory-category-label" for="inventory-filter-category">Filter by category</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="inventory-filter-category" class="ticket-filter-select" name="category"
+                                    data-custom-dropdown>
+                                <option value="" data-placeholder="true" th:selected="${categoryFilter == ''}">All categories</option>
+                                <option th:each="category : ${inventoryCategories}" th:value="${category}"
+                                        th:selected="${categoryFilter == category}" th:text="${category}">Lighting</option>
+                            </select>
+                        </div>
+                        <label class="visually-hidden" id="inventory-level-label" for="inventory-filter-level">Filter by stock level</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="inventory-filter-level" class="ticket-filter-select" name="level"
+                                    data-custom-dropdown>
+                                <option value="" data-placeholder="true" th:selected="${levelFilter == ''}">All stock levels</option>
+                                <option value="in" th:selected="${levelFilter == 'in'}">In stock</option>
+                                <option value="low" th:selected="${levelFilter == 'low'}">Low</option>
+                                <option value="out" th:selected="${levelFilter == 'out'}">Out</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="ticket-table-scroll" th:if="${!#lists.isEmpty(inventoryRows)}">
+                        <table class="ticket-table inventory-table">
+                            <thead>
+                            <tr>
+                                <th scope="col">Part / Item</th>
+                                <th scope="col">SKU</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Stock on hand</th>
+                                <th scope="col">Reorder point</th>
+                                <th scope="col">Status</th>
+                                <th scope="col"><span class="visually-hidden">Edit part</span></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="row : ${inventoryRows}">
+                                <td class="ticket-table__issue" th:text="${row.name}">LED Bulb 50W</td>
+                                <td th:text="${row.sku}">LGT-050</td>
+                                <td th:text="${row.category}">Lighting</td>
+                                <td>
+                                    <div class="inventory-stock">
+                                        <span class="inventory-stock__quantity"><strong th:text="${row.quantity}">12</strong> pcs</span>
+                                        <span class="inventory-stock__bar"
+                                              th:classappend="${' inventory-stock__bar--' + row.statusKey}"
+                                              role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                              th:attr="aria-label=|${row.name} stock level|,aria-valuenow=${row.progressPercent}">
+                                            <span th:style="|width: ${row.progressPercent}%|"></span>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td th:text="${row.reorderLevel}">15</td>
+                                <td>
+                                    <span class="ticket-pill"
+                                          th:classappend="${' inventory-pill--' + row.statusKey}"
+                                          th:text="${row.statusLabel}">Low</span>
+                                </td>
+                                <td>
+                                    <button class="ticket-row-open" type="button" data-edit-part-open
+                                            th:attr="aria-label=|Edit ${row.name}|,data-edit-url=@{/inventory/{id}/edit(id=${row.id})},data-part-name=${row.name},data-part-sku=${row.sku},data-part-category=${row.category},data-part-quantity=${row.quantity},data-part-reorder=${row.reorderLevel}">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                            <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="ticket-list-empty" th:if="${#lists.isEmpty(inventoryRows)}" role="status">No parts found</p>
+
+                    <footer class="inventory-pagination" th:if="${inventoryTotal > 0}">
+                        <p th:text="|Showing ${showingFrom}-${showingTo} of ${inventoryTotal} parts|">Showing 1-6 of 6 parts</p>
+                        <nav class="inventory-pagination__controls" th:if="${totalPages > 1}" aria-label="Inventory pagination">
+                            <a class="inventory-page-link" th:if="${pageNumber > 1}"
+                               th:href="@{/inventory(q=${query},category=${categoryFilter},level=${levelFilter},page=${pageNumber - 1})}">Previous</a>
+                            <span class="inventory-page-link inventory-page-link--disabled" th:unless="${pageNumber > 1}"
+                                  aria-disabled="true">Previous</span>
+                            <span class="inventory-page-status" th:text="|Page ${pageNumber} of ${totalPages}|">Page 1 of 1</span>
+                            <a class="inventory-page-link" th:if="${pageNumber < totalPages}"
+                               th:href="@{/inventory(q=${query},category=${categoryFilter},level=${levelFilter},page=${pageNumber + 1})}">Next</a>
+                            <span class="inventory-page-link inventory-page-link--disabled" th:unless="${pageNumber < totalPages}"
+                                  aria-disabled="true">Next</span>
+                        </nav>
+                    </footer>
+                </article>
+            </section>
+
+            <dialog class="ticket-dialog" id="stock-in-dialog" th:if="${activePage == 'inventory'}"
+                    th:attr="data-open=${stockInModalOpen}">
+                <form class="ticket-dialog__form" method="post" th:action="@{/inventory/stock-in}"
+                      th:object="${stockInForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">INVENTORY</p>
+                            <h2>Stock In</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close stock in form"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-in-category">Category</label>
+                        <select id="stock-in-category" class="text-input ticket-priority-select"
+                                th:field="*{category}" data-custom-dropdown>
+                            <option value="" data-placeholder="true">Choose a category</option>
+                            <option value="__all__">All categories</option>
+                            <option th:each="category : ${inventoryCategories}" th:value="${category}"
+                                    th:text="${category}">Lighting</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('category')}"
+                           th:errors="*{category}">Choose a category.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-in-item">Part</label>
+                        <select id="stock-in-item" class="text-input ticket-priority-select" th:field="*{itemId}"
+                                data-custom-dropdown th:disabled="${#strings.isEmpty(stockInForm.category)}">
+                            <option value="" data-placeholder="true"
+                                    th:text="${#strings.isEmpty(stockInForm.category)} ? 'Choose a category first' : 'Choose a part'">Choose a category first</option>
+                            <option th:each="item : ${inventoryItemsAll}" th:value="${item.id}"
+                                    th:attr="data-category=${item.category},data-stock=${item.quantity},data-part-name=${item.name}"
+                                    th:text="|${item.name} · ${item.quantity} pcs|">LED Bulb 50W · 12 pcs</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('itemId')}"
+                           th:errors="*{itemId}">Choose a part.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label id="stock-in-quantity-label">Quantity</label>
+                        <div class="quantity-picker" data-quantity-picker data-min="1" data-default="1">
+                            <div class="quantity-picker__control">
+                                <button class="quantity-picker__step" type="button" data-quantity-step="-1"
+                                        aria-label="Decrease quantity">&minus;</button>
+                                <span class="quantity-picker__display" id="stock-in-quantity" role="spinbutton"
+                                      tabindex="0" aria-labelledby="stock-in-quantity-label"
+                                      aria-valuemin="1" aria-valuenow="1" data-quantity-display>1</span>
+                                <button class="quantity-picker__step" type="button" data-quantity-step="1"
+                                        aria-label="Increase quantity">+</button>
+                            </div>
+                            <div class="quantity-picker__chips" role="group" aria-label="Quick quantities">
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="1">1</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="5">5</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="10">10</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="20">20</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="50">50</button>
+                            </div>
+                            <input id="stock-in-quantity-value" type="hidden" th:field="*{quantity}"
+                                   data-quantity-input>
+                            <p class="field-error" th:if="${#fields.hasErrors('quantity')}"
+                               th:errors="*{quantity}" data-quantity-server-error>Enter a quantity.</p>
+                            <p class="field-error" data-quantity-error hidden>Not enough stock</p>
+                        </div>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-in-note">Note (optional)</label>
+                        <textarea id="stock-in-note" class="text-input ticket-dialog__textarea" rows="3"
+                                  maxlength="500" th:field="*{note}"
+                                  placeholder="e.g. Delivered by supplier"></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('note')}" th:errors="*{note}">Note is too long.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Record stock in</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog" id="stock-out-dialog" th:if="${activePage == 'inventory'}"
+                    th:attr="data-open=${stockOutModalOpen}">
+                <form class="ticket-dialog__form" method="post" th:action="@{/inventory/stock-out}"
+                      th:object="${stockOutForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">INVENTORY</p>
+                            <h2>Stock Out</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close stock out form"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-out-category">Category</label>
+                        <select id="stock-out-category" class="text-input ticket-priority-select"
+                                th:field="*{category}" data-custom-dropdown>
+                            <option value="" data-placeholder="true">Choose a category</option>
+                            <option value="__all__">All categories</option>
+                            <option th:each="category : ${inventoryCategories}" th:value="${category}"
+                                    th:text="${category}">Lighting</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('category')}"
+                           th:errors="*{category}">Choose a category.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-out-item">Part</label>
+                        <select id="stock-out-item" class="text-input ticket-priority-select" th:field="*{itemId}"
+                                data-custom-dropdown th:disabled="${#strings.isEmpty(stockOutForm.category)}">
+                            <option value="" data-placeholder="true"
+                                    th:text="${#strings.isEmpty(stockOutForm.category)} ? 'Choose a category first' : 'Choose a part'">Choose a category first</option>
+                            <option th:each="item : ${inventoryItemsAll}" th:value="${item.id}"
+                                    th:attr="data-category=${item.category},data-stock=${item.quantity},data-part-name=${item.name}"
+                                    th:text="|${item.name} · ${item.quantity} pcs|">LED Bulb 50W · 12 pcs</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('itemId')}"
+                           th:errors="*{itemId}">Choose a part.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label id="stock-out-quantity-label">Quantity</label>
+                        <div class="quantity-picker" data-quantity-picker data-min="1" data-default="1"
+                             data-stock-source="stock-out-item">
+                            <div class="quantity-picker__control">
+                                <button class="quantity-picker__step" type="button" data-quantity-step="-1"
+                                        aria-label="Decrease quantity">&minus;</button>
+                                <span class="quantity-picker__display" id="stock-out-quantity" role="spinbutton"
+                                      tabindex="0" aria-labelledby="stock-out-quantity-label"
+                                      aria-valuemin="1" aria-valuenow="1" data-quantity-display>1</span>
+                                <button class="quantity-picker__step" type="button" data-quantity-step="1"
+                                        aria-label="Increase quantity">+</button>
+                            </div>
+                            <div class="quantity-picker__chips" role="group" aria-label="Quick quantities">
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="1">1</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="5">5</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="10">10</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="20">20</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="50">50</button>
+                            </div>
+                            <input id="stock-out-quantity-value" type="hidden" th:field="*{quantity}"
+                                   data-quantity-input>
+                            <p class="field-error" th:if="${#fields.hasErrors('quantity')}"
+                               th:errors="*{quantity}" data-quantity-server-error>Enter a quantity.</p>
+                            <p class="field-error" data-quantity-error hidden>Not enough stock</p>
+                        </div>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="stock-out-note">Note (optional)</label>
+                        <textarea id="stock-out-note" class="text-input ticket-dialog__textarea" rows="3"
+                                  maxlength="500" th:field="*{note}"
+                                  placeholder="e.g. Issued for a repair"></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('note')}" th:errors="*{note}">Note is too long.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Record stock out</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog" id="add-part-dialog" th:if="${activePage == 'inventory'}"
+                    th:attr="data-open=${addPartModalOpen}">
+                <form class="ticket-dialog__form" method="post" th:action="@{/inventory/create}"
+                      th:object="${addPartForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">INVENTORY</p>
+                            <h2>Add part</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close add part form"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="add-part-name">Name</label>
+                        <input id="add-part-name" class="text-input" type="text" maxlength="160"
+                               th:field="*{name}">
+                        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Enter a part name.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="add-part-category">Category</label>
+                        <select id="add-part-category" class="text-input ticket-priority-select"
+                                th:field="*{category}" data-custom-dropdown>
+                            <option value="" data-placeholder="true">Choose a category</option>
+                            <option th:each="option : ${inventoryCategoryOptions}" th:value="${option}"
+                                    th:text="${option}">Lighting</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Choose a category.</p>
+                        <p class="ticket-dialog__hint">SKU is generated automatically.</p>
+                    </div>
+                    <div class="ticket-dialog__field" data-other-category-field
+                         th:hidden="${!addPartForm.otherSelected}">
+                        <label for="add-part-other-category">Category name</label>
+                        <input id="add-part-other-category" class="text-input" type="text" maxlength="80"
+                               th:field="*{otherCategory}">
+                        <p class="field-error" th:if="${#fields.hasErrors('otherCategory')}"
+                           th:errors="*{otherCategory}">Enter a category name.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label id="add-part-quantity-label">Quantity</label>
+                        <div class="quantity-picker" data-quantity-picker data-min="0" data-default="1">
+                            <div class="quantity-picker__control">
+                                <button class="quantity-picker__step" type="button" data-quantity-step="-1"
+                                        aria-label="Decrease quantity">&minus;</button>
+                                <span class="quantity-picker__display" id="add-part-quantity" role="spinbutton"
+                                      tabindex="0" aria-labelledby="add-part-quantity-label"
+                                      aria-valuemin="0" aria-valuenow="1" data-quantity-display>1</span>
+                                <button class="quantity-picker__step" type="button" data-quantity-step="1"
+                                        aria-label="Increase quantity">+</button>
+                            </div>
+                            <div class="quantity-picker__chips" role="group" aria-label="Quick quantities">
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="1">1</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="5">5</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="10">10</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="20">20</button>
+                                <button class="quantity-picker__chip" type="button" data-quantity-chip="50">50</button>
+                            </div>
+                            <input id="add-part-quantity-value" type="hidden" th:field="*{quantity}"
+                                   data-quantity-input>
+                            <p class="field-error" th:if="${#fields.hasErrors('quantity')}"
+                               th:errors="*{quantity}" data-quantity-server-error>Enter a quantity.</p>
+                            <p class="field-error" data-quantity-error hidden>Not enough stock</p>
+                        </div>
+                        <p class="ticket-dialog__hint">Reorder level is set automatically.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save part</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="ticket-dialog" id="edit-part-dialog" th:if="${activePage == 'inventory'}"
+                    th:attr="data-open=${editPartModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/inventory/{id}/edit(id=${editingItemId})}" th:object="${editPartForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">INVENTORY</p>
+                            <h2>Edit part</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close edit part form"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-part-name">Name</label>
+                        <input id="edit-part-name" class="text-input" type="text" maxlength="160"
+                               th:field="*{name}">
+                        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Enter a part name.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-part-category">Category</label>
+                        <select id="edit-part-category" class="text-input ticket-priority-select"
+                                th:field="*{category}" data-custom-dropdown>
+                            <option value="" data-placeholder="true">Choose a category</option>
+                            <option th:each="option : ${inventoryCategoryOptions}" th:value="${option}"
+                                    th:text="${option}">Lighting</option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Choose a category.</p>
+                    </div>
+                    <div class="ticket-dialog__field" data-other-category-field
+                         th:hidden="${!editPartForm.otherSelected}">
+                        <label for="edit-part-other-category">Category name</label>
+                        <input id="edit-part-other-category" class="text-input" type="text" maxlength="80"
+                               th:field="*{otherCategory}">
+                        <p class="field-error" th:if="${#fields.hasErrors('otherCategory')}"
+                           th:errors="*{otherCategory}">Enter a category name.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-part-sku">SKU</label>
+                        <p class="ticket-dialog__readonly" id="edit-part-sku" th:text="${editingItemSku}">LGT-001</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-part-quantity">Quantity</label>
+                        <input id="edit-part-quantity" class="text-input" type="number" min="0" step="1"
+                               th:field="*{quantity}">
+                        <p class="field-error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}">Enter a quantity.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="edit-part-reorder">Reorder level</label>
+                        <input id="edit-part-reorder" class="text-input ticket-dialog__number" type="number"
+                               min="1" step="1" th:field="*{reorderLevel}">
+                        <p class="field-error" th:if="${#fields.hasErrors('reorderLevel')}"
+                           th:errors="*{reorderLevel}">Reorder level must be at least 1.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save changes</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <section class="dashboard-heading ticket-page-heading"
+                     th:if="${activePage == 'hazards' and !hazardDetailPage}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">ELECTRICAL SAFETY</p>
+                    <h1 id="page-heading">Hazard Reports</h1>
+                    <p class="dashboard-description">Record electrical hazards, assess severity, and refer cases to BATELEC.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="new-ticket-button" type="button" data-hazard-dialog-open>
+                        <span aria-hidden="true">+</span>
+                        <span>New Hazard Report</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="hazard-alert" th:if="${activePage == 'hazards' and !hazardDetailPage}"
+                     role="note" aria-label="Immediate danger guidance">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M10.3 4.7 2.8 17.8A1.5 1.5 0 0 0 4.1 20h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.7a2 2 0 0 0-3.4 0Z"
+                          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round"/>
+                </svg>
+                <p><strong>Immediate danger?</strong> Tell people to stay clear and contact emergency responders and
+                    BATELEC. Don't approach the hazard.
+                    <br th:if="${!#strings.isEmpty(emergencyContacts.hotlineNumber) or !#strings.isEmpty(emergencyContacts.batelecNumber)}">
+                    <span class="hazard-alert__contacts" th:if="${!#strings.isEmpty(emergencyContacts.hotlineNumber) or !#strings.isEmpty(emergencyContacts.batelecNumber)}">
+                        <span th:if="${!#strings.isEmpty(emergencyContacts.hotlineNumber)}"><strong>Call: </strong><strong th:text="${emergencyContacts.hotlineNumber}">0917 123 4567</strong></span>
+                        <span th:if="${!#strings.isEmpty(emergencyContacts.hotlineNumber) and !#strings.isEmpty(emergencyContacts.batelecNumber)}"> · </span>
+                        <span th:if="${!#strings.isEmpty(emergencyContacts.batelecNumber)}"><strong>BATELEC: </strong><strong th:text="${emergencyContacts.batelecNumber}">0918 123 4567</strong></span>
+                    </span>
+                </p>
+            </section>
+
+            <dialog class="ticket-dialog" id="new-hazard-dialog"
+                    th:if="${activePage == 'hazards' and !hazardDetailPage}"
+                    th:attr="data-open=${hazardModalOpen}">
+                <form class="ticket-dialog__form" method="post" th:action="@{/hazards}"
+                      th:object="${hazardReportForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">ELECTRICAL SAFETY</p>
+                            <h2>New hazard report</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close new hazard report"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-title">Title</label>
+                        <input id="hazard-title" class="text-input" type="text" th:field="*{title}" maxlength="160"
+                               placeholder="e.g. Low-hanging wire over the footpath">
+                        <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Enter a title.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-purok">Purok</label>
+                        <input id="hazard-purok" class="text-input" type="text" th:field="*{purok}" maxlength="120"
+                               placeholder="e.g. Purok 3">
+                        <p class="field-error" th:if="${#fields.hasErrors('purok')}" th:errors="*{purok}">Enter a purok.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-type">Hazard type</label>
+                        <select id="hazard-type" class="text-input ticket-priority-select" th:field="*{hazardType}"
+                                data-custom-dropdown>
+                            <option value="" data-placeholder="true"
+                                    th:selected="${hazardReportForm.hazardType == null}">Choose a hazard type</option>
+                            <option th:each="type : ${hazardTypes}" th:value="${type}" th:text="${type}">
+                                Low-hanging wire
+                            </option>
+                        </select>
+                        <p class="field-error" th:if="${#fields.hasErrors('hazardType')}"
+                           th:errors="*{hazardType}">Choose a hazard type.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-exact-location">Exact location</label>
+                        <input id="hazard-exact-location" class="text-input" type="text"
+                               th:field="*{exactLocation}" maxlength="200"
+                               placeholder="Street, landmark, or nearby address">
+                        <p class="field-error" th:if="${#fields.hasErrors('exactLocation')}"
+                           th:errors="*{exactLocation}">Exact location must be 200 characters or fewer.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-description">Description</label>
+                        <textarea id="hazard-description" class="text-input ticket-dialog__textarea"
+                                  th:field="*{description}" maxlength="2000" rows="4"
+                                  placeholder="Describe what you can see and any risks nearby."></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('description')}"
+                           th:errors="*{description}">Describe the hazard.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label for="hazard-reported-by">Reported by</label>
+                        <input id="hazard-reported-by" class="text-input" type="text" th:field="*{reportedBy}"
+                               maxlength="120" autocomplete="name">
+                        <p class="field-error" th:if="${#fields.hasErrors('reportedBy')}"
+                           th:errors="*{reportedBy}">Enter who reported the hazard.</p>
+                    </div>
+                    <div class="ticket-dialog__field">
+                        <label class="ticket-dialog__urgent" for="hazard-immediate-danger">
+                            <input id="hazard-immediate-danger" type="checkbox" th:field="*{immediateDanger}"
+                                   data-hazard-danger-toggle>
+                            <span>Immediate danger?</span>
+                        </label>
+                        <div class="hazard-danger-warning" data-hazard-danger-warning role="alert"
+                             th:hidden="${!hazardReportForm.immediateDanger}">
+                            <strong>Urgent severity selected.</strong> Keep people clear and contact emergency
+                            responders and BATELEC. Don't approach the hazard.
+                        </div>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__cancel" type="submit" name="action" value="save">Save report only</button>
+                        <button class="ticket-dialog__submit" type="submit" name="action" value="refer">Refer to BATELEC</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <section class="ticket-list-section" th:if="${activePage == 'hazards' and !hazardDetailPage}"
+                     aria-labelledby="reported-hazards-heading">
+                <article class="ticket-table-card">
+                    <header class="ticket-table-card__header">
+                        <div>
+                            <h2 id="reported-hazards-heading">Reported hazards</h2>
+                            <p><span th:text="${selectedMonthLabel}">December 2026</span> · Hazards recorded for your barangay</p>
+                        </div>
+                    </header>
+                    <nav class="ticket-view-switch" aria-label="Hazard report view">
+                        <a class="ticket-view-switch__link" th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},month=${monthFilter},view='active',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'active'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'active'} ? 'page' : null">Active</a>
+                        <a class="ticket-view-switch__link" th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},month=${monthFilter},view='resolved',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'resolved'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'resolved'} ? 'page' : null">Resolved</a>
+                        <a class="ticket-view-switch__link" th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},month=${monthFilter},view='all',sort=${ticketSort},direction=${ticketDirection})}"
+                           th:classappend="${activeView == 'all'} ? ' ticket-view-switch__link--active' : ''"
+                           th:attr="aria-current=${activeView == 'all'} ? 'page' : null">All</a>
+                    </nav>
+                    <form class="ticket-filters" method="get" th:action="@{/hazards}">
+                        <input type="hidden" name="view" th:value="${activeView}">
+                        <input type="hidden" name="sort" th:value="${ticketSort}">
+                        <input type="hidden" name="direction" th:value="${ticketDirection}">
+                        <label class="ticket-filter-search">
+                            <span class="visually-hidden">Search by report ID, location, or hazard</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                            <input name="q" type="search" placeholder="Search by report ID, location, or hazard"
+                                   th:value="${query}">
+                        </label>
+                        <label class="visually-hidden" for="hazard-filter-month">Filter by month</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="hazard-filter-month" class="ticket-filter-select" name="month"
+                                    data-custom-dropdown>
+                                <option value="all" data-placeholder="true"
+                                        th:selected="${monthFilter == 'all'}">All months</option>
+                                <option th:each="monthOption : ${monthOptions}" th:value="${monthOption.value}"
+                                        th:selected="${monthFilter == monthOption.value}"
+                                        th:text="${monthOption.label}">December 2026</option>
+                            </select>
+                        </div>
+                        <label class="visually-hidden" for="hazard-filter-severity">Filter by severity</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="hazard-filter-severity" class="ticket-filter-select" name="severity"
+                                    data-custom-dropdown>
+                                <option value="" data-placeholder="true"
+                                        th:selected="${severityFilter == ''}">All severities</option>
+                                <option th:each="severity : ${hazardSeverities}" th:value="${severity}"
+                                        th:selected="${severityFilter == severity.name()}"
+                                        th:text="${severity.label}">Normal</option>
+                            </select>
+                        </div>
+                        <label class="visually-hidden" for="hazard-filter-status">Filter by status</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="hazard-filter-status" class="ticket-filter-select" name="status"
+                                    data-custom-dropdown>
+                                <option value="" data-placeholder="true"
+                                        th:selected="${statusFilter == ''}">All statuses</option>
+                                <option th:each="status : ${hazardStatuses}" th:value="${status}"
+                                        th:selected="${statusFilter == status.name()}"
+                                        th:text="${status.label}">Reported</option>
+                            </select>
+                        </div>
+                        <label class="visually-hidden" for="hazard-filter-purok">Filter by purok</label>
+                        <div class="custom-dropdown custom-dropdown--filter">
+                            <select id="hazard-filter-purok" class="ticket-filter-select" name="purok"
+                                    data-custom-dropdown>
+                                <option value="" data-placeholder="true"
+                                        th:selected="${purokFilter == ''}">All puroks</option>
+                                <option th:each="purok : ${puroks}" th:value="${purok}"
+                                        th:selected="${purokFilter == purok}" th:text="${purok}">Purok 1</option>
+                            </select>
+                        </div>
+                        <button class="ticket-filter-submit" type="submit">Apply filters</button>
+                    </form>
+                    <div class="ticket-table-scroll" th:if="${!#lists.isEmpty(hazardRows)}">
+                        <table class="ticket-table hazard-table">
+                            <thead>
+                            <tr>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'id' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='id',direction=${ticketSort == 'id' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Report ID<span aria-hidden="true" th:if="${ticketSort == 'id'}"
+                                                       th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Hazard</th>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'priority' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='priority',direction=${ticketSort == 'priority' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Severity<span aria-hidden="true" th:if="${ticketSort == 'priority'}"
+                                                     th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col" th:attr="aria-sort=${ticketSort == 'status' ? (ticketDirection == 'asc' ? 'ascending' : 'descending') : 'none'}">
+                                    <a class="ticket-sort-link"
+                                       th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},sort='status',direction=${ticketSort == 'status' and ticketDirection == 'asc' ? 'desc' : 'asc'})}">
+                                        Status<span aria-hidden="true" th:if="${ticketSort == 'status'}"
+                                                   th:text="${ticketDirection == 'asc' ? ' ↑' : ' ↓'}"> ↓</span>
+                                    </a>
+                                </th>
+                                <th scope="col">Reported</th>
+                                <th scope="col"><span class="visually-hidden">Open hazard report</span></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="row : ${hazardRows}">
+                                <td><a class="ticket-id-link" th:href="@{/hazards/{id}(id=${row.id},q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber},sort=${ticketSort},direction=${ticketDirection})}"
+                                       th:text="${row.reportNo}">HZ-2026-0001</a>
+                                    <span class="ticket-pill ticket-pill--archived" th:if="${row.archived}">Archived</span></td>
+                                <td th:text="${row.purok}">Purok 3</td>
+                                <td class="ticket-table__issue" th:text="${row.title}">Low-hanging wire</td>
+                                <td><span class="ticket-pill"
+                                          th:classappend="${' ticket-pill--priority-' + row.severityKey}"
+                                          th:text="${row.severityLabel}">Normal</span></td>
+                                <td><span class="ticket-pill"
+                                          th:classappend="${' ticket-pill--status-' + row.statusKey}"
+                                          th:text="${row.statusLabel}">Reported</span></td>
+                                <td th:text="${row.reportedDate}">Dec 11, 2026</td>
+                                <td>
+                                    <a class="ticket-row-open" th:href="@{/hazards/{id}(id=${row.id},q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber},sort=${ticketSort},direction=${ticketDirection})}"
+                                       th:aria-label="|Open hazard ${row.reportNo}|">
+                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                            <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8"
+                                                  stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="ticket-list-empty" th:if="${#lists.isEmpty(hazardRows)}" role="status">
+                        No hazards found <a class="ticket-clear-filters" th:href="@{/hazards}">Clear filters</a>
+                    </p>
+                    <footer class="ticket-pagination">
+                        <p th:text="|Showing ${showingFrom}-${showingTo} of ${hazardTotal} hazards|">Showing 1-10 of 10 hazards</p>
+                        <nav class="ticket-pagination__controls" aria-label="Hazard pagination">
+                            <a class="inventory-page-link" th:if="${pageNumber > 1}"
+                               th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber - 1},sort=${ticketSort},direction=${ticketDirection})}">Previous</a>
+                            <span class="inventory-page-link inventory-page-link--disabled" th:unless="${pageNumber > 1}"
+                                  aria-disabled="true">Previous</span>
+                            <span class="ticket-pagination__ellipsis" th:if="${showLeadingEllipsis}" aria-hidden="true">…</span>
+                            <th:block th:each="pageOption : ${pageNumbers}">
+                                <span class="ticket-pagination__number ticket-pagination__number--active"
+                                      th:if="${pageOption == pageNumber}" aria-current="page"
+                                      th:text="${pageOption}">1</span>
+                                <a class="ticket-pagination__number" th:unless="${pageOption == pageNumber}"
+                                   th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageOption},sort=${ticketSort},direction=${ticketDirection})}"
+                                   th:text="${pageOption}">2</a>
+                            </th:block>
+                            <span class="ticket-pagination__ellipsis" th:if="${showTrailingEllipsis}" aria-hidden="true">…</span>
+                            <a class="inventory-page-link" th:if="${pageNumber < totalPages}"
+                               th:href="@{/hazards(q=${query},severity=${severityFilter},status=${statusFilter},purok=${purokFilter},view=${activeView},month=${monthFilter},page=${pageNumber + 1},sort=${ticketSort},direction=${ticketDirection})}">Next</a>
+                            <span class="inventory-page-link inventory-page-link--disabled" th:unless="${pageNumber < totalPages}"
+                                  aria-disabled="true">Next</span>
+                        </nav>
+                    </footer>
+                </article>
+            </section>
+
+            <section class="dashboard-heading ticket-detail-heading"
+                     th:if="${activePage == 'hazards' and hazardDetailPage}" aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow"><a class="ticket-breadcrumb-link"
+                           th:href="@{/hazards}">HAZARD REPORTS</a> / REPORT DETAIL</p>
+                    <h1 id="page-heading" th:text="${hazard.ticketNo}">HZ-2026-0001</h1>
+                    <p class="dashboard-description" th:text="${hazard.title}">Low-hanging wire</p>
+                </div>
+                <div class="dashboard-actions ticket-detail-actions">
+                    <a class="ticket-outline-button ticket-back-link" th:href="@{/hazards}">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Back to hazards</span>
+                    </a>
+                    <form method="post" th:if="${hazardCanRefer}"
+                          th:action="@{/hazards/{id}/refer(id=${hazard.id})}">
+                        <button class="ticket-outline-button" type="submit">Refer to BATELEC</button>
+                    </form>
+                    <form method="post" th:if="${hazardCanResolve}"
+                          th:action="@{/hazards/{id}/resolve(id=${hazard.id})}">
+                        <button class="new-ticket-button" type="submit">Mark resolved</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="ticket-detail-section" th:if="${activePage == 'hazards' and hazardDetailPage}"
+                     aria-labelledby="hazard-summary-heading">
+                <article class="ticket-summary-card">
+                    <header class="ticket-summary-card__header">
+                        <div>
+                            <h2 id="hazard-summary-heading">Hazard summary</h2>
+                            <p th:text="${hazard.ticketNo}">HZ-2026-0001</p>
+                        </div>
+                        <div class="ticket-summary-card__pills">
+                            <span class="ticket-pill"
+                                  th:classappend="${' ticket-pill--priority-' + #strings.toLowerCase(hazard.priority.name())}"
+                                  th:text="${hazard.priority.label}">Normal</span>
+                            <span class="ticket-pill"
+                                  th:classappend="${' ticket-pill--status-' + #strings.toLowerCase(hazard.status.name())}"
+                                  th:text="${hazard.status.label}">Reported</span>
+                        </div>
+                    </header>
+                    <dl class="ticket-detail-fields">
+                        <div>
+                            <dt>Location</dt>
+                            <dd><span th:text="${hazard.exactLocation}">Mabini Street near the school</span>
+                                <small th:text="${hazard.purok}">Purok 3</small></dd>
+                        </div>
+                        <div>
+                            <dt>Hazard type</dt>
+                            <dd th:text="${hazard.hazardType}">Low-hanging wire</dd>
+                        </div>
+                        <div>
+                            <dt>Reported by</dt>
+                            <dd th:text="${hazard.reportedBy}">Maya Santos</dd>
+                        </div>
+                        <div>
+                            <dt>Date reported</dt>
+                            <dd th:text="${hazardDate}">December 11, 2026</dd>
+                        </div>
+                        <div th:if="${hazardReferral != null}">
+                            <dt>BATELEC referral</dt>
+                            <dd><span th:text="${hazardReferral.referralNo}">BT-2026-0001</span>
+                                <small th:text="|Referred ${hazardReferralDate}|">Referred December 11, 2026</small></dd>
+                        </div>
+                    </dl>
+                    <section class="ticket-description-block" aria-labelledby="hazard-description-heading">
+                        <h3 id="hazard-description-heading">Description</h3>
+                        <p th:text="${hazard.description}">Loose wire hanging over the footpath.</p>
+                    </section>
+                </article>
+            </section>
+
+            <section class="dashboard-heading ticket-page-heading" th:if="${activePage == 'referrals'}"
+                     aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">UTILITY COORDINATION</p>
+                    <h1 id="page-heading">BATELEC Referrals</h1>
+                    <p class="dashboard-description">Track electrical hazards sent to BATELEC and record follow-ups.</p>
+                </div>
+            </section>
+
+            <section class="referral-layout" th:if="${activePage == 'referrals'}"
+                     aria-label="BATELEC referral queue and detail">
+                <article class="ticket-table-card referral-queue" aria-labelledby="referral-queue-heading">
+                    <header class="ticket-table-card__header">
+                        <div>
+                            <h2 id="referral-queue-heading">Referral queue</h2>
+                            <p>Hazards waiting on BATELEC.</p>
+                        </div>
+                    </header>
+                    <form class="ticket-filter-search referral-search" method="get" th:action="@{/referrals}">
+                        <span class="visually-hidden">Search referrals</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                        <input name="q" type="search" placeholder="Search by referral ID, hazard, or purok"
+                               th:value="${referralQuery}">
+                    </form>
+                    <div class="referral-queue__list" th:if="${!#lists.isEmpty(referralRows)}">
+                        <a th:each="row : ${referralRows}" class="referral-queue__item"
+                           th:classappend="${selectedReferral != null and selectedReferral.id == row.id} ? ' referral-queue__item--active' : ''"
+                           th:href="@{/referrals(id=${row.id},q=${referralQuery})}">
+                            <div class="referral-queue__top">
+                                <span class="referral-queue__id" th:text="${row.referralNo}">BT-2026-0001</span>
+                                <span class="ticket-pill"
+                                      th:classappend="${' ticket-pill--status-' + row.statusKey}"
+                                      th:text="${row.statusLabel}">Referred</span>
+                            </div>
+                            <h3 th:text="${row.title}">Low-hanging wire</h3>
+                            <p th:text="${row.purok}">Purok 3</p>
+                        </a>
+                    </div>
+                    <p class="ticket-list-empty" th:if="${#lists.isEmpty(referralRows)}" role="status">
+                        No referrals found
+                    </p>
+                </article>
+
+                <article class="ticket-summary-card referral-detail" th:if="${selectedReferral != null}"
+                         aria-labelledby="referral-detail-heading">
+                    <header class="ticket-summary-card__header">
+                        <div>
+                            <h2 id="referral-detail-heading" th:text="${selectedHazard.title}">Low-hanging wire</h2>
+                            <p th:text="${selectedReferral.referralNo}">BT-2026-0001</p>
+                        </div>
+                        <div class="ticket-summary-card__pills">
+                            <span class="ticket-pill"
+                                  th:classappend="${' ticket-pill--status-' + selectedReferralStatusKey}"
+                                  th:text="${selectedReferralStatusLabel}">Referred</span>
+                        </div>
+                    </header>
+                    <dl class="ticket-detail-fields">
+                        <div>
+                            <dt>Hazard</dt>
+                            <dd><a class="ticket-id-link" th:href="@{/hazards/{id}(id=${selectedHazard.id})}"
+                                   th:text="${selectedHazard.ticketNo}">HZ-2026-0001</a></dd>
+                        </div>
+                        <div>
+                            <dt>Location</dt>
+                            <dd><span th:text="${selectedReferralLocation}">Mabini Street</span>
+                                <small th:text="${selectedHazard.purok}">Purok 3</small></dd>
+                        </div>
+                        <div>
+                            <dt>Referred by</dt>
+                            <dd th:text="${selectedReferral.owner.contactName}">Maya Santos</dd>
+                        </div>
+                        <div>
+                            <dt>Referral date</dt>
+                            <dd th:text="${selectedReferralDate}">December 11, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Follow-up due</dt>
+                            <dd th:text="${selectedReferralDueDate}">December 13, 2026</dd>
+                        </div>
+                    </dl>
+                    <p class="referral-status-line"
+                       th:classappend="${selectedReferralStatusKey == 'overdue'} ? ' referral-status-line--overdue' : ''"
+                       th:text="${selectedReferralStatusLine}">Awaiting BATELEC follow-up.</p>
+                    <div class="referral-detail__actions">
+                        <button class="ticket-outline-button" type="button" data-follow-up-open>
+                            Record follow-up
+                        </button>
+                        <form method="post" th:if="${selectedReferralStatusKey != 'resolved'}"
+                              th:action="@{/referrals/{id}/resolve(id=${selectedReferral.id})}">
+                            <button class="new-ticket-button" type="submit">Mark resolved</button>
+                        </form>
+                    </div>
+                    <section class="referral-followups" aria-labelledby="referral-followups-heading">
+                        <h3 id="referral-followups-heading">Follow-ups</h3>
+                        <ul class="referral-followup-list" th:if="${!#lists.isEmpty(selectedReferralFollowUps)}">
+                            <li class="referral-followup" th:each="followUp : ${selectedReferralFollowUps}">
+                                <p th:text="${followUp.note}">Called BATELEC. Crew scheduled.</p>
+                                <time th:text="${followUp.date}">Dec 12, 2026 9:30 AM</time>
+                            </li>
+                        </ul>
+                        <p class="referral-followup-empty" th:if="${#lists.isEmpty(selectedReferralFollowUps)}">
+                            No follow-ups recorded yet.
+                        </p>
+                    </section>
+                </article>
+
+                <article class="ticket-summary-card referral-detail referral-detail--empty"
+                         th:if="${selectedReferral == null}">
+                    <h2>No referral selected</h2>
+                    <p>Refer a hazard to BATELEC to start tracking follow-ups.</p>
+                </article>
+            </section>
+
+            <dialog class="ticket-dialog ticket-action-dialog" id="follow-up-dialog"
+                    th:if="${activePage == 'referrals' and selectedReferral != null}"
+                    th:attr="data-open=${followUpModalOpen}">
+                <form class="ticket-dialog__form" method="post"
+                      th:action="@{/referrals/{id}/follow-up(id=${selectedReferral.id})}"
+                      th:object="${followUpForm}">
+                    <header class="ticket-dialog__header">
+                        <div>
+                            <p class="dashboard-eyebrow">UTILITY COORDINATION</p>
+                            <h2>Record follow-up</h2>
+                        </div>
+                        <button class="ticket-dialog__close" type="button" aria-label="Close follow-up form"
+                                data-dialog-close>&times;</button>
+                    </header>
+                    <div class="ticket-dialog__field">
+                        <label for="follow-up-note">Follow-up note</label>
+                        <textarea id="follow-up-note" class="text-input ticket-dialog__textarea"
+                                  th:field="*{note}" maxlength="1000" rows="4"
+                                  placeholder="e.g. Called BATELEC. Crew scheduled for tomorrow."></textarea>
+                        <p class="field-error" th:if="${#fields.hasErrors('note')}"
+                           th:errors="*{note}">Enter a follow-up note.</p>
+                    </div>
+                    <footer class="ticket-dialog__actions">
+                        <button class="ticket-dialog__cancel" type="button" data-dialog-close>Cancel</button>
+                        <button class="ticket-dialog__submit" type="submit">Save follow-up</button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <section class="dashboard-heading reports-heading" th:if="${activePage == 'reports'}"
+                     aria-labelledby="page-heading">
+                <div class="dashboard-heading__copy">
+                    <p class="dashboard-eyebrow">PERFORMANCE &amp; RECORDS</p>
+                    <h1 id="page-heading">Reports</h1>
+                    <p class="dashboard-description">Review repair activity, referrals, and spare parts usage.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <details class="month-picker">
+                        <summary class="month-button">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                                <rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                                <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.7"
+                                      stroke-linecap="round"/>
+                            </svg>
+                            <span th:text="${selectedMonthLabel}">December 2026</span>
+                            <svg class="month-button__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                                 focusable="false">
+                                <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </summary>
+                        <form class="month-picker__panel" method="get" th:action="@{/reports}">
+                            <label for="reports-month">Choose a month</label>
+                            <input id="reports-month" name="month" type="month" th:value="${selectedMonthValue}">
+                            <button type="submit">Apply month</button>
+                        </form>
+                    </details>
+                </div>
+            </section>
+
+            <section class="report-summary" th:if="${activePage == 'reports'}" aria-label="Report summary">
+                <div class="summary-grid">
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--open" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor"
+                                          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Tickets logged</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${reportData.ticketsLogged}">35</p>
+                        <p class="summary-card__caption">All tickets this month</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--resolved" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="m5 12.5 4.3 4.3L19.5 6.7" stroke="currentColor" stroke-width="2"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Tickets resolved</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${reportData.ticketsResolved}">9</p>
+                        <p class="summary-card__caption">Closed during the month</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--referred" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <path d="M4 20V7.5L12 4l8 3.5V20M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"
+                                          stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Hazards referred</span>
+                        </div>
+                        <p class="summary-card__value" th:text="${reportData.hazardsReferred}">8</p>
+                        <p class="summary-card__caption">Sent to BATELEC</p>
+                    </article>
+                    <article class="summary-card">
+                        <div class="summary-card__heading">
+                            <span class="summary-card__icon summary-card__icon--progress" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+                                    <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7"
+                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="summary-card__label">Avg. repair time</span>
+                        </div>
+                        <p class="summary-card__value report-summary__average"
+                           th:text="${reportData.averageRepairTime}">2.4 days</p>
+                        <p class="summary-card__caption">Streetlight tickets</p>
+                    </article>
+                </div>
+            </section>
+
+            <div class="report-grid" th:if="${activePage == 'reports'}">
+                <section class="chart-card report-card" aria-labelledby="report-monthly-heading">
+                    <header class="chart-card__header">
+                        <div>
+                            <h2 id="report-monthly-heading">Monthly summary</h2>
+                            <p><span th:text="${selectedMonthLabel}">December 2026</span> overview</p>
+                        </div>
+                    </header>
+                    <ul class="report-summary-list">
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Tickets logged (this month)</span>
+                            <span class="report-summary-row__count" th:text="${reportData.ticketsLogged}">35</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Tickets resolved (this month)</span>
+                            <span class="report-summary-row__count" th:text="${reportData.ticketsResolved}">9</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Resolution rate</span>
+                            <span class="report-summary-row__count" th:text="|${reportData.resolutionRate}%|">26%</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Still open</span>
+                            <span class="report-summary-row__count" th:text="${reportData.stillOpen}">26</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Urgent tickets</span>
+                            <span class="report-summary-row__count" th:text="${reportData.urgentTickets}">3</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Hazards referred to BATELEC</span>
+                            <span class="report-summary-row__count" th:text="${reportData.hazardsReferred}">8</span>
+                        </li>
+                        <li class="report-summary-row">
+                            <span class="report-summary-row__label">Most active purok</span>
+                            <span class="report-summary-row__count"
+                                  th:text="${reportData.mostActivePurokSummary}">Purok 1 (4 tickets)</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="chart-card report-card report-puroks" aria-labelledby="report-puroks-heading">
+                    <header class="chart-card__header">
+                        <div>
+                            <h2 id="report-puroks-heading">Reports by purok</h2>
+                            <p>Tickets logged per purok · <span th:text="${selectedMonthLabel}">December 2026</span></p>
+                        </div>
+                    </header>
+                    <ul class="report-purok-list" th:if="${reportData.hasPuroks}">
+                        <li th:each="purok : ${reportData.puroks}">
+                            <div class="report-purok__row">
+                                <span class="report-purok__name" th:text="${purok.purok}">Purok 1</span>
+                                <span class="report-purok__count">
+                                    <span th:text="${purok.count}">4</span>
+                                    <span th:text="${purok.count == 1 ? 'ticket' : 'tickets'}">tickets</span>
+                                </span>
+                            </div>
+                            <div class="report-purok__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                                 th:attr="aria-label=|${purok.purok} tickets|,aria-valuenow=${purok.percent}">
+                                <span th:style="|width: ${purok.percent}%|"></span>
+                            </div>
+                        </li>
+                    </ul>
+                    <p class="chart-empty-state report-card__empty" th:unless="${reportData.hasPuroks}" role="status">
+                        No tickets logged for <span th:text="${selectedMonthLabel}">December 2026</span> yet.
+                        Purok totals will appear here when tickets are added.
+                    </p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script type="module" th:src="@{/js/dashboard.js}"></script>
+<script type="module" th:if="${activePage == 'inventory'}" th:src="@{/js/inventory.js}"></script>
+</body>
+</html>
