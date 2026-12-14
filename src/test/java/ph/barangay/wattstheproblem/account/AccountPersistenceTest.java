@@ -87,6 +87,20 @@ class AccountPersistenceTest {
     }
 
     @Test
+    void ticketSearchAcceptsNullOptionalFilters() {
+        String email = uniqueEmail();
+        assertTrue(accountService.register(registrationForm(email)));
+        Long accountId = accountService.authenticateAccount(email, PASSWORD).orElseThrow().id();
+
+        DemoTicketSeeder seeder = new DemoTicketSeeder(true, accountRepository, ticketRepository,
+                inventoryItemRepository, electricianRepository, referralRepository);
+        seeder.seedForFirstAccount(accountId, true);
+
+        assertFalse(ticketRepository.searchOwnedByType(accountId, TicketType.STREETLIGHT,
+                null, null, null, null).isEmpty());
+    }
+
+    @Test
     void demoTicketsAreSeededOnceForTheFirstAccountOnly() {
         DemoTicketSeeder seeder = new DemoTicketSeeder(true, accountRepository, ticketRepository,
                 inventoryItemRepository, electricianRepository, referralRepository);

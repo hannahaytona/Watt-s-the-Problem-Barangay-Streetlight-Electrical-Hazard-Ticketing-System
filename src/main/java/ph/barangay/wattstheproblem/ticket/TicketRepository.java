@@ -30,10 +30,10 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
             "and (:status is null or t.status = :status) " +
             "and (:priority is null or t.priority = :priority) " +
             "and (:purok is null or t.purok = :purok) " +
-            "and (:query is null or lower(t.ticketNo) like concat('%', :query, '%') " +
-            "or lower(t.title) like concat('%', :query, '%') " +
-            "or lower(t.purok) like concat('%', :query, '%') " +
-            "or lower(t.exactLocation) like concat('%', :query, '%')) " +
+            "and (cast(:query as string) is null or lower(t.ticketNo) like concat('%', cast(:query as string), '%') " +
+            "or lower(t.title) like concat('%', cast(:query as string), '%') " +
+            "or lower(t.purok) like concat('%', cast(:query as string), '%') " +
+            "or lower(t.exactLocation) like concat('%', cast(:query as string), '%')) " +
             "order by t.createdAt desc, t.id desc")
     List<Ticket> searchOwnedByType(@Param("ownerId") Long ownerId, @Param("type") TicketType type,
                                    @Param("status") TicketStatus status,
